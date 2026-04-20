@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.workspace/schemas/agent_output.schema.json",
+  "title": "AgentOutputRecord",
+  "description": "One JSON object per line in agent_outputs/agent_outputs.jsonl. Each line represents text an agent wants spoken to a human user.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_type",
+    "output_id",
+    "created_at_utc",
+    "source_agent",
+    "text",
+    "delivery",
+    "metadata"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "record_type": { "const": "agent_output" },
+    "output_id": { "type": "string" },
+    "created_at_utc": { "type": "string", "format": "date-time" },
+    "source_agent": { "type": "string" },
+    "priority": { "type": "string" },
+    "audience": { "type": "string" },
+    "text": { "type": "string" },
+    "delivery": {
+      "type": "object",
+      "required": ["channel", "status"],
+      "properties": {
+        "channel": { "type": "string" },
+        "status": { "type": "string" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["input_format", "consumer"],
+      "properties": {
+        "input_format": { "const": "jsonl" },
+        "consumer": { "type": "string" }
+      }
+    }
+  }
+}

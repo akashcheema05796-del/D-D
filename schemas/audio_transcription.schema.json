@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.workspace/schemas/audio_transcription.schema.json",
+  "title": "AudioTranscriptionRecord",
+  "description": "One JSON object per line in transcripts/audio_transcriptions.jsonl. Each line represents one recorded audio transcription session.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_type",
+    "session_id",
+    "created_at_utc",
+    "source",
+    "audio",
+    "transcription",
+    "agent_metadata"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "record_type": {
+      "const": "audio_transcription"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string"
+    },
+    "audio": {
+      "type": "object",
+      "required": [
+        "file_path",
+        "sample_rate_hz",
+        "channels",
+        "dtype",
+        "duration_seconds"
+      ],
+      "properties": {
+        "file_path": {
+          "type": "string"
+        },
+        "sample_rate_hz": {
+          "type": "integer"
+        },
+        "channels": {
+          "type": "integer"
+        },
+        "dtype": {
+          "type": "string"
+        },
+        "duration_seconds": {
+          "type": "number"
+        }
+      }
+    },
+    "transcription": {
+      "type": "object",
+      "required": [
+        "model_name",
+        "device",
+        "compute_type",
+        "full_text",
+        "segment_count",
+        "segments"
+      ],
+      "properties": {
+        "model_name": {
+          "type": "string"
+        },
+        "device": {
+          "type": "string"
+        },
+        "compute_type": {
+          "type": "string"
+        },
+        "language": {
+          "type": ["string", "null"]
+        },
+        "language_probability": {
+          "type": ["number", "null"]
+        },
+        "full_text": {
+          "type": "string"
+        },
+        "segment_count": {
+          "type": "integer"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "segment_index",
+              "start_seconds",
+              "end_seconds",
+              "start_utc",
+              "end_utc",
+              "text"
+            ],
+            "properties": {
+              "segment_index": {
+                "type": "integer"
+              },
+              "start_seconds": {
+                "type": "number"
+              },
+              "end_seconds": {
+                "type": "number"
+              },
+              "start_utc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "end_utc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "text": {
+                "type": "string"
+              },
+              "avg_logprob": {
+                "type": ["number", "null"]
+              },
+              "no_speech_prob": {
+                "type": ["number", "null"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "agent_metadata": {
+      "type": "object",
+      "required": [
+        "input_format",
+        "consumer",
+        "status"
+      ],
+      "properties": {
+        "input_format": {
+          "const": "jsonl"
+        },
+        "consumer": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
